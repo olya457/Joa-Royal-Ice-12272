@@ -1,0 +1,293 @@
+[
+  {
+    "id": "lesson-0",
+    "name": "Finding Your Balance",
+    "category": "Beginner",
+    "duration": 5,
+    "subtitle": "Build Confidence on the Ice",
+    "description": "Balance is the foundation of ice skating. Before learning to move across the ice, it is important to understand how to position your body, distribute your weight, and maintain stability.\nThis lesson introduces the basic skating stance and simple balance exercises.",
+    "learn": [
+      "Correct skating posture.",
+      "Proper knee positioning.",
+      "Weight distribution.",
+      "Arm placement.",
+      "Basic stability techniques."
+    ],
+    "steps": [
+      {
+        "title": "Position Your Feet",
+        "body": "Stand with your feet approximately shoulder-width apart. Keep your skates parallel and your body relaxed."
+      },
+      {
+        "title": "Bend Your Knees",
+        "body": "Slightly bend your knees and avoid locking your legs. This lowers your center of gravity and improves stability."
+      },
+      {
+        "title": "Keep Your Upper Body Stable",
+        "body": "Maintain an upright posture with a slight forward lean from the ankles. Keep your head up and look in the direction you want to move."
+      },
+      {
+        "title": "Extend Your Arms",
+        "body": "Hold your arms comfortably to the sides to help maintain balance. Avoid sudden arm movements."
+      },
+      {
+        "title": "Practice Weight Shifting",
+        "body": "While holding a support railing, gently transfer your weight from one foot to the other. Keep your movements slow and controlled."
+      }
+    ],
+    "mistakes": [
+      "Keeping the knees completely straight.",
+      "Leaning too far backward.",
+      "Looking directly down at the skates.",
+      "Moving the arms suddenly.",
+      "Attempting to skate before achieving a stable stance."
+    ],
+    "safety": "Practice near the rink's support railing until you feel comfortable maintaining your balance."
+  },
+  {
+    "id": "lesson-1",
+    "name": "First Steps on Ice",
+    "category": "Beginner",
+    "duration": 7,
+    "subtitle": "Learn Your First Skating Movements",
+    "description": "Taking your first steps on ice requires patience, coordination, and controlled movement. This lesson introduces basic walking techniques and the transition from small steps to gentle gliding.",
+    "learn": [
+      "Starting movement safely.",
+      "Taking short controlled steps.",
+      "Maintaining balance while moving.",
+      "Shifting weight between skates.",
+      "Beginning a smooth forward glide."
+    ],
+    "steps": [
+      {
+        "title": "Start in a Stable Position",
+        "body": "Stand with your knees slightly bent and your skates positioned comfortably beneath your body."
+      },
+      {
+        "title": "Take Small Steps",
+        "body": "Begin with short marching movements. Lift each skate only slightly above the ice before placing it down again."
+      },
+      {
+        "title": "Shift Your Weight",
+        "body": "Transfer your body weight onto the supporting skate before moving the other foot."
+      },
+      {
+        "title": "Introduce Gentle Pushes",
+        "body": "Turn one skate slightly outward and push gently against the ice to create forward movement."
+      },
+      {
+        "title": "Practice Short Glides",
+        "body": "Allow yourself to glide briefly on both skates while maintaining a stable posture."
+      },
+      {
+        "title": "Repeat the Movement",
+        "body": "Alternate gentle pushes and short glides until the movement becomes more comfortable."
+      }
+    ],
+    "mistakes": [
+      "Taking excessively large steps.",
+      "Leaning backward while moving.",
+      "Looking down continuously.",
+      "Pushing too strongly.",
+      "Trying to move faster than your ability allows."
+    ],
+    "safety": "Begin near the rink barrier and practice in an area with enough space to avoid other skaters."
+  },
+  {
+    "id": "lesson-2",
+    "name": "Safe Stopping",
+    "category": "Beginner",
+    "duration": 6,
+    "subtitle": "Learn to Stop with Control",
+    "description": "Learning to stop safely is an essential skating skill. This lesson introduces basic speed reduction and stopping principles to help beginners maintain control on the ice.",
+    "learn": [
+      "How to reduce skating speed.",
+      "Correct stopping posture.",
+      "Basic snowplow stopping technique.",
+      "Weight distribution during stopping.",
+      "Maintaining balance after stopping."
+    ],
+    "steps": [
+      {
+        "title": "Begin at Low Speed",
+        "body": "Practice while moving slowly across a clear section of the ice."
+      },
+      {
+        "title": "Bend Your Knees",
+        "body": "Lower your center of gravity by bending your knees slightly."
+      },
+      {
+        "title": "Position Your Skates",
+        "body": "Gradually bring the front ends of your skates closer together while keeping the heels farther apart, forming a shallow V shape."
+      },
+      {
+        "title": "Apply Gentle Pressure",
+        "body": "Carefully press the inside edges of your skates against the ice to reduce speed."
+      },
+      {
+        "title": "Maintain Balance",
+        "body": "Keep your upper body stable and avoid leaning backward."
+      },
+      {
+        "title": "Complete the Stop",
+        "body": "Continue applying controlled pressure until your movement slows to a complete stop."
+      }
+    ],
+    "mistakes": [
+      "Attempting to stop at high speed.",
+      "Straightening the knees.",
+      "Applying excessive pressure suddenly.",
+      "Leaning backward.",
+      "Bringing the skates too close together."
+    ],
+    "safety": "Practice stopping at low speed with a qualified instructor or under appropriate supervision before attempting faster skating."
+  },
+  {
+    "id": "lesson-3",
+    "name": "Smooth Ice Turns",
+    "category": "Intermediate",
+    "duration": 8,
+    "subtitle": "Improve Your Turning Control",
+    "description": "Smooth turns help skaters change direction while maintaining balance and speed control. This lesson introduces basic turning principles, body alignment, and controlled weight transfer.",
+    "learn": [
+      "Correct turning posture.",
+      "Controlled weight shifting.",
+      "Basic curved skating movements.",
+      "Upper-body coordination.",
+      "Maintaining speed during turns."
+    ],
+    "steps": [
+      {
+        "title": "Establish a Stable Glide",
+        "body": "Begin skating forward at a comfortable speed with your knees slightly bent."
+      },
+      {
+        "title": "Look in the New Direction",
+        "body": "Turn your head toward the direction you want to travel."
+      },
+      {
+        "title": "Adjust Your Body Position",
+        "body": "Gently align your shoulders and hips with the intended skating path."
+      },
+      {
+        "title": "Shift Your Weight",
+        "body": "Transfer your weight gradually to support a controlled curved movement."
+      },
+      {
+        "title": "Follow the Curve",
+        "body": "Allow your skates to follow a wide, smooth arc without making sudden movements."
+      },
+      {
+        "title": "Return to Straight Skating",
+        "body": "Gradually straighten your body and continue gliding forward."
+      }
+    ],
+    "mistakes": [
+      "Turning the upper body too suddenly.",
+      "Leaning excessively into the turn.",
+      "Keeping the knees straight.",
+      "Looking down at the skates.",
+      "Attempting sharp turns at excessive speed."
+    ],
+    "safety": "Practice wide turns in a spacious section of the rink before attempting tighter curves."
+  },
+  {
+    "id": "lesson-4",
+    "name": "Backward Skating Basics",
+    "category": "Intermediate",
+    "duration": 10,
+    "subtitle": "Discover Controlled Backward Movement",
+    "description": "Backward skating requires balance, coordination, and awareness of the surrounding environment. This lesson introduces the fundamental principles of moving backward on ice.",
+    "learn": [
+      "Backward skating posture.",
+      "Basic backward movement.",
+      "Weight distribution.",
+      "Controlled backward gliding.",
+      "Safe movement coordination."
+    ],
+    "steps": [
+      {
+        "title": "Prepare Your Stance",
+        "body": "Stand with your knees bent and your feet comfortably apart."
+      },
+      {
+        "title": "Check Your Surroundings",
+        "body": "Look over your shoulder to make sure the area behind you is clear."
+      },
+      {
+        "title": "Practice Small Movements",
+        "body": "Begin with gentle backward swizzles, moving your skates outward and inward in controlled arcs."
+      },
+      {
+        "title": "Maintain Your Balance",
+        "body": "Keep your body centered above your skates and avoid leaning backward."
+      },
+      {
+        "title": "Continue Backward Movement",
+        "body": "Repeat the movement slowly while maintaining control over your speed."
+      },
+      {
+        "title": "Practice Stopping",
+        "body": "Use a stopping technique appropriate to your skill level before increasing your backward skating speed."
+      }
+    ],
+    "mistakes": [
+      "Leaning backward.",
+      "Failing to check behind.",
+      "Moving too quickly.",
+      "Keeping the legs completely straight.",
+      "Making uncontrolled foot movements."
+    ],
+    "safety": "Backward skating should be practiced in a designated training area with sufficient space and appropriate supervision."
+  },
+  {
+    "id": "lesson-5",
+    "name": "Introduction to Spins",
+    "category": "Advanced",
+    "duration": 12,
+    "subtitle": "Understand the Fundamentals of Rotation",
+    "description": "Figure skating spins require precise balance, controlled body alignment, and coordinated rotational movement. This lesson introduces the theoretical foundations of basic spins and explains the importance of posture, body position, and controlled rotation.",
+    "learn": [
+      "Basic principles of rotational movement.",
+      "Body alignment during spins.",
+      "Center of gravity control.",
+      "Arm positioning.",
+      "Rotation speed management.",
+      "Safe spin preparation."
+    ],
+    "steps": [
+      {
+        "title": "Understand the Spin Position",
+        "body": "Observe the correct upright spin posture, including a stable upper body and controlled knee position."
+      },
+      {
+        "title": "Review Balance Requirements",
+        "body": "Practice maintaining balance during stationary exercises away from the ice."
+      },
+      {
+        "title": "Learn Body Alignment",
+        "body": "Understand how the head, shoulders, hips, and supporting leg work together during rotational movements."
+      },
+      {
+        "title": "Study Arm Positioning",
+        "body": "Learn how arm placement influences rotational speed and stability."
+      },
+      {
+        "title": "Understand Rotation Control",
+        "body": "Review how changes in body position affect the speed of a spin."
+      },
+      {
+        "title": "Practice with an Instructor",
+        "body": "Begin practical spin exercises only under the supervision of a qualified skating instructor."
+      }
+    ],
+    "mistakes": [
+      "Attempting spins without sufficient experience.",
+      "Incorrect body alignment.",
+      "Uncontrolled arm movements.",
+      "Leaning away from the rotation axis.",
+      "Practicing in crowded skating areas."
+    ],
+    "safety": "Spins are advanced skating movements and should only be practiced in suitable training conditions with qualified supervision."
+  }
+]

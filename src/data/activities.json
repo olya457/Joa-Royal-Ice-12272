@@ -1,0 +1,128 @@
+[
+  {
+    "id": "activity-0",
+    "name": "Crystal Ice Slide",
+    "subtitle": "Slide Into a Crystal Adventure",
+    "description": "Crystal Ice Slide is a winter attraction featuring a large illuminated sliding track surrounded by transparent protective barriers and decorative crystal structures.\nVisitors can enjoy a controlled descent along a smooth ice surface while surrounded by purple and blue lighting effects. The slide is designed with a dedicated starting platform, guided descent area, and clearly marked exit.\nThe attraction combines physical activity with winter-themed architectural decorations, creating an engaging experience for visitors.",
+    "highlights": [
+      "Large illuminated ice slide.",
+      "Transparent protective barriers.",
+      "Crystal-inspired decorations.",
+      "Dedicated starting platform.",
+      "Controlled sliding track.",
+      "Purple and blue LED lighting.",
+      "Separate entrance and exit areas."
+    ],
+    "category": "Ice Attractions",
+    "duration": "15–20 minutes",
+    "location": "Ice Adventure Zone",
+    "age": "6+",
+    "safety": "Visitors must remain seated in the designated sliding position and follow staff instructions. Do not stand or attempt to stop while descending. Wait until the previous visitor has cleared the landing area before starting.\nChildren must meet the attraction's applicable height and age requirements.",
+    "image": "crystal-ice-slide.png"
+  },
+  {
+    "id": "activity-1",
+    "name": "Snow Kingdom Playground",
+    "subtitle": "Explore a World of Snow",
+    "description": "Snow Kingdom Playground is a dedicated indoor winter recreation area filled with artificial snow, miniature snow castles, interactive play structures, and themed decorations.\nVisitors can explore different play sections, build small snow structures, and participate in simple snow-based activities.\nThe playground features clearly defined activity areas and comfortable pathways, allowing families to enjoy the winter environment.",
+    "highlights": [
+      "Large artificial snow play area.",
+      "Miniature snow castles.",
+      "Interactive playground structures.",
+      "Snow-building activities.",
+      "Winter-themed decorations.",
+      "Family recreation zones.",
+      "Designated rest areas."
+    ],
+    "category": "Snow Activities",
+    "duration": "30–45 minutes",
+    "location": "Snow Kingdom Zone",
+    "age": "3+",
+    "safety": "Children must remain under appropriate adult supervision. Avoid throwing hard snow or ice objects. Follow playground rules and stay within designated activity areas.\nWear suitable footwear and warm clothing.",
+    "image": "snow-kingdom-playground.png"
+  },
+  {
+    "id": "activity-2",
+    "name": "Frozen Sculpture Gallery",
+    "subtitle": "Discover the Beauty of Frozen Art",
+    "description": "Frozen Sculpture Gallery presents a collection of detailed ice sculptures created in a variety of artistic styles.\nThe exhibition features decorative frozen castles, animal figures, geometric crystal installations, and royal winter compositions.\nSpecialized lighting highlights the details of each sculpture, while carefully designed exhibition pathways allow visitors to explore the gallery comfortably.\nInformation displays introduce the different sculpture themes and explain basic ice-carving techniques.",
+    "highlights": [
+      "Detailed ice sculpture collection.",
+      "Royal winter art installations.",
+      "Illuminated crystal sculptures.",
+      "Decorative frozen architecture.",
+      "Thematic exhibition sections.",
+      "Informational displays.",
+      "Dedicated photography locations."
+    ],
+    "category": "Ice Art",
+    "duration": "20–30 minutes",
+    "location": "Crystal Gallery Wing",
+    "age": "All Ages",
+    "safety": "Do not touch or climb the ice sculptures. Remain behind protective barriers and follow designated exhibition pathways.\nPhotography is permitted only in designated areas and according to gallery rules.",
+    "image": "frozen-sculpture-gallery.png"
+  },
+  {
+    "id": "activity-3",
+    "name": "Northern Lights Tunnel",
+    "subtitle": "Walk Beneath the Northern Lights",
+    "description": "Northern Lights Tunnel is an immersive walking attraction inspired by the natural phenomenon of the aurora borealis.\nThe tunnel features a series of illuminated arches, animated light projections, and reflective decorative surfaces.\nAs visitors walk through the passage, the lighting gradually changes between purple, violet, blue, and soft green tones, creating the visual impression of moving northern lights.\nThe attraction combines atmospheric lighting with subtle background audio to create an immersive winter experience.",
+    "highlights": [
+      "Animated aurora light projections.",
+      "Illuminated architectural arches.",
+      "Color-changing visual effects.",
+      "Reflective decorative surfaces.",
+      "Atmospheric background audio.",
+      "Immersive walking environment.",
+      "Thematic photography opportunities."
+    ],
+    "category": "Light Experiences",
+    "duration": "10–15 minutes",
+    "location": "Aurora Passage",
+    "age": "All Ages",
+    "safety": "Walk at a comfortable pace and remain on the designated pathway. Avoid blocking the passage when taking photographs.\nVisitors sensitive to dynamic lighting should review the attraction's lighting information before entering.",
+    "image": "northern-lights-tunnel.png"
+  },
+  {
+    "id": "activity-4",
+    "name": "Frozen Ice Maze",
+    "subtitle": "Find Your Way Through the Ice",
+    "description": "Frozen Ice Maze is an exploration attraction featuring a network of interconnected corridors surrounded by transparent and frosted ice-inspired walls.\nVisitors enter the maze and navigate through different pathways while searching for the exit.\nDecorative crystal formations, illuminated corners, and themed architectural details create an engaging winter environment.\nThe maze includes several alternative routes, making each visit an interactive exploration experience.",
+    "highlights": [
+      "Interconnected maze corridors.",
+      "Transparent ice-inspired walls.",
+      "Multiple exploration routes.",
+      "Illuminated crystal decorations.",
+      "Hidden turns and passages.",
+      "Winter-themed visual effects.",
+      "Clearly marked emergency exits."
+    ],
+    "category": "Adventure",
+    "duration": "20–35 minutes",
+    "location": "Frozen Adventure Zone",
+    "age": "6+",
+    "safety": "Do not run inside the maze or attempt to climb the walls. Follow designated pathways and respect emergency exit signs.\nChildren should remain accompanied by an adult when necessary.",
+    "image": "frozen-ice-maze.png"
+  },
+  {
+    "id": "activity-5",
+    "name": "Royal Snow Globe",
+    "subtitle": "Capture Your Royal Winter Moment",
+    "description": "Royal Snow Globe is a large interactive photography installation designed to recreate the appearance of a traditional decorative snow globe.\nVisitors can enter the transparent structure and take photographs surrounded by elegant winter decorations, illuminated snowflakes, miniature royal architecture, and gentle artificial snowfall effects.\nThe installation features decorative lighting and a specially designed photography area for individual visitors, couples, and small groups.",
+    "highlights": [
+      "Giant transparent snow globe.",
+      "Artificial snowfall effects.",
+      "Royal winter decorations.",
+      "Illuminated snowflake installations.",
+      "Decorative miniature palace.",
+      "Dedicated photography area.",
+      "Purple and lavender lighting."
+    ],
+    "category": "Photo Zones",
+    "duration": "5–10 minutes",
+    "location": "Royal Photo Garden",
+    "age": "All Ages",
+    "safety": "Enter and exit through the designated doorway. Do not lean against the transparent structure or touch lighting equipment.\nFollow the posted maximum occupancy and staff instructions.",
+    "image": "royal-snow-globe.png"
+  }
+]

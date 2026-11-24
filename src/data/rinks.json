@@ -1,0 +1,170 @@
+[
+  {
+    "id": "rink-0",
+    "name": "Royal Grand Rink",
+    "subtitle": "Experience the Grand Royal Ice Arena",
+    "description": "Royal Grand Rink is the centerpiece of Joa Casino Royal Ice. This spacious indoor arena combines professional-quality ice surfaces with elegant royal architecture, illuminated crystal decorations, and a welcoming skating environment.\nVisitors can enjoy recreational skating beneath magnificent chandeliers while surrounded by beautiful winter-themed interiors. The large skating area provides plenty of room for comfortable movement and shared experiences.",
+    "highlights": [
+      "Spacious main ice skating arena.",
+      "Elegant royal palace interior.",
+      "Crystal chandeliers and decorative lighting.",
+      "Background music during skating sessions.",
+      "Suitable for recreational skaters of different experience levels.",
+      "Convenient access to skate rental facilities."
+    ],
+    "duration": 60,
+    "capacity": 100,
+    "price": 18,
+    "private": false,
+    "safety": "Please arrive at least 15 minutes before your scheduled session. Wear comfortable winter clothing and properly fitted ice skates. Follow the arena's directional flow and respect other visitors.",
+    "image": "royal-grand-rink.png",
+    "tag": "Palace favorite"
+  },
+  {
+    "id": "rink-1",
+    "name": "Crystal Night Rink",
+    "subtitle": "Skate Beneath the Crystal Lights",
+    "description": "Crystal Night Rink transforms traditional ice skating into a vibrant evening experience. The arena features dynamic purple and violet lighting, atmospheric music, and illuminated ice reflections.\nSpecially designed lighting effects create an energetic environment while maintaining a comfortable space for recreational skating.",
+    "highlights": [
+      "Dynamic neon lighting.",
+      "Purple and violet ice reflections.",
+      "Atmospheric background music.",
+      "Illuminated decorative installations.",
+      "Evening-themed skating environment.",
+      "Unique photography opportunities."
+    ],
+    "duration": 45,
+    "capacity": 60,
+    "price": 22,
+    "private": false,
+    "safety": "Maintain a safe skating speed and remain aware of other visitors. Follow staff instructions during lighting transitions and use designated entrance and exit points.",
+    "image": "crystal-night-rink.png",
+    "tag": "After dark"
+  },
+  {
+    "id": "rink-2",
+    "name": "Snowflake Beginner Rink",
+    "subtitle": "Your First Steps on Ice",
+    "description": "Snowflake Beginner Rink provides a welcoming environment for visitors who are learning to skate. The arena features a smaller ice surface, supportive railings, and a calm atmosphere that helps beginners practice essential skating movements.\nThe rink is ideal for developing balance, practicing basic gliding techniques, and becoming more comfortable on the ice.",
+    "highlights": [
+      "Beginner-friendly ice surface.",
+      "Support railings along the skating area.",
+      "Comfortable skating environment.",
+      "Clearly defined entry and exit points.",
+      "Gentle decorative lighting.",
+      "Suitable for practicing basic techniques."
+    ],
+    "duration": 40,
+    "capacity": 25,
+    "price": 14,
+    "private": false,
+    "safety": "Start slowly and use the support railings when necessary. Keep your knees slightly bent and avoid sudden movements. Follow the rink's safety instructions.",
+    "image": "snowflake-beginner-rink.png",
+    "tag": "Beginner friendly"
+  },
+  {
+    "id": "rink-3",
+    "name": "Royal VIP Ice Lounge",
+    "subtitle": "Your Exclusive Royal Skating Experience",
+    "description": "Royal VIP Ice Lounge offers a private skating experience designed for small groups. Enjoy a dedicated ice surface surrounded by elegant architectural details, sophisticated lighting, and a comfortable relaxation area.\nThe private setting allows visitors to enjoy their session together without sharing the ice with other groups.",
+    "highlights": [
+      "Exclusive private skating area.",
+      "Maximum of eight guests.",
+      "Elegant royal interior design.",
+      "Dedicated relaxation lounge.",
+      "Premium decorative lighting.",
+      "Comfortable seating near the rink."
+    ],
+    "duration": 60,
+    "capacity": 8,
+    "price": 120,
+    "private": true,
+    "safety": "All group members must follow the arena's safety rules. The reservation covers one private session for up to eight visitors.",
+    "image": "royal-vip-lounge.png",
+    "tag": "Exclusive experience"
+  },
+  {
+    "id": "rink-4",
+    "name": "Aurora Crystal Rink",
+    "subtitle": "Skate Beneath the Northern Lights",
+    "description": "Aurora Crystal Rink offers a unique skating experience inspired by the beauty of the northern lights. The arena features a magnificent illuminated ceiling with moving aurora projections, glowing crystal decorations, and a smooth ice surface reflecting colorful light patterns.\nVisitors can enjoy a peaceful skating session surrounded by elegant winter architecture and atmospheric background music.",
+    "highlights": [
+      "Animated northern lights projections.",
+      "Beautiful purple and blue illumination.",
+      "Crystal-inspired decorations.",
+      "Smooth reflective ice surface.",
+      "Relaxing atmospheric music.",
+      "Immersive winter environment."
+    ],
+    "duration": 50,
+    "capacity": 70,
+    "price": 20,
+    "private": false,
+    "safety": "Maintain a comfortable skating speed and follow the designated skating direction. Be aware of other visitors while enjoying the lighting effects.",
+    "image": "aurora-crystal-rink.png",
+    "tag": "Aurora skating"
+  },
+  {
+    "id": "rink-5",
+    "name": "Frozen Royal Garden Rink",
+    "subtitle": "Glide Through a Frozen Garden",
+    "description": "Frozen Royal Garden Rink combines ice skating with the atmosphere of an elegant winter garden. The arena is surrounded by snow-covered trees, illuminated floral decorations, crystal sculptures, and beautiful architectural arches.\nA large panoramic glass ceiling creates an open and spacious environment, while decorative purple lighting adds a luxurious winter atmosphere.",
+    "highlights": [
+      "Indoor winter garden setting.",
+      "Snow-covered decorative trees.",
+      "Crystal flower installations.",
+      "Elegant glass architecture.",
+      "Soft lavender lighting.",
+      "Beautiful photography locations."
+    ],
+    "duration": 55,
+    "capacity": 50,
+    "price": 19,
+    "private": false,
+    "safety": "Stay within the designated skating area and avoid touching decorative installations. Follow the rink's safety instructions and maintain a safe distance from other skaters.",
+    "image": "frozen-garden-rink.png",
+    "tag": "Garden skating"
+  },
+  {
+    "id": "rink-6",
+    "name": "Diamond Ice Arena",
+    "subtitle": "Experience the Brilliance of Ice",
+    "description": "Diamond Ice Arena is a premium skating space decorated with spectacular diamond-shaped crystal installations and elegant reflective surfaces.\nThe arena features polished ice, sophisticated architectural lighting, and a modern royal interior. Illuminated crystal structures surrounding the rink create beautiful reflections throughout the skating area.",
+    "highlights": [
+      "Large diamond-inspired crystal decorations.",
+      "Premium reflective ice surface.",
+      "Elegant mirrored architectural details.",
+      "Dynamic violet lighting.",
+      "Spacious skating environment.",
+      "Modern royal interior design."
+    ],
+    "duration": 60,
+    "capacity": 80,
+    "price": 24,
+    "private": false,
+    "safety": "Use properly fitted ice skates and follow the designated skating direction. Avoid sudden stops in crowded areas and respect the instructions provided by arena staff.",
+    "image": "diamond-ice-arena.png",
+    "tag": "Premium skating"
+  },
+  {
+    "id": "rink-7",
+    "name": "Enchanted Ice Forest Rink",
+    "subtitle": "Discover the Enchanted Ice Forest",
+    "description": "Enchanted Ice Forest Rink offers an adventurous skating experience through a beautifully designed indoor winter forest. The skating path winds between snow-covered trees, illuminated crystal arches, and decorative winter installations.\nUnlike traditional rectangular skating arenas, this rink features a continuous skating route with gentle curves and themed sections.\nSoft purple lighting, glowing snowflakes, and realistic forest decorations create an immersive environment for visitors.",
+    "highlights": [
+      "Winding ice skating pathway.",
+      "Snow-covered forest decorations.",
+      "Illuminated crystal arches.",
+      "Glowing purple winter trees.",
+      "Multiple themed skating sections.",
+      "Unique adventure-style skating experience."
+    ],
+    "duration": 45,
+    "capacity": 45,
+    "price": 21,
+    "private": false,
+    "safety": "Follow the marked skating route and maintain a safe speed around curves. Do not stop in narrow sections of the skating path.",
+    "image": "enchanted-ice-forest.png",
+    "tag": "Adventure skating"
+  }
+]

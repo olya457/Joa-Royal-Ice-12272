@@ -1,97 +1,65 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Joa Casino Royal Ice
 
-# Getting Started
+React Native + TypeScript app using React Navigation, local images, and AsyncStorage.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Run
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
+Use Node 22.11 or newer.
 
 ```sh
-# Using npm
+npm install
+cd ios
+pod install
+cd ..
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+In another terminal:
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+For Android, configure the Android SDK and JDK 17, then run `npm run android`.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Features
 
-## Step 3: Modify your app
+- Four-second WebView loading animation and three-page onboarding.
+- Eight ice arenas with full descriptions, future date/time selection, guest limits, and private-session pricing.
+- Locally stored tickets with QR codes, sharing, used status, and automatic expiry grouping.
+- Sixteen menu items, search, category filters, cart quantities, pickup selection, and saved order QR codes.
+- Six attractions with full descriptions and links to the palace overview.
+- Six lessons with instructions, bookmarks, completion tracking, and next-lesson navigation.
+- Scrollable schematic palace map with search, categories, selectable locations, and zoom controls.
+- English-language article, video, and PDF library with search, format filters, persistent bookmarks, sharing, and links to the original publisher.
+- Responsive layouts for narrow phones and wider foldable windows, with a navigation rail and two-column collections where space permits. Layout is recalculated when window size or text scaling changes.
+- Frost particles, entrance transitions, and spring feedback. Motion respects Reduce Motion, screen focus, and app background state.
+- Settings, introduction replay, safety information, and confirmed local-data deletion.
 
-Now that you have successfully run the app, let's make changes!
+All user records start empty. Only the supplied venue catalog is bundled. All images come from `src/assets`.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Bookings and orders are stored locally. No venue backend, availability service, payment processor, or kitchen submission endpoint was supplied. QR codes contain the saved record and do not constitute venue-issued admission or payment confirmation. The map is a schematic overview, not an indoor positioning service.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Structure
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- `src/components`: shared visual elements and theme
+- `src/data`: supplied arena, menu, attraction, and lesson content; local image references
+- `src/navigation`: typed stack and tab navigation
+- `src/screens`: feature screens
+- `src/state`: serialized AsyncStorage persistence and shared application state
+- `src/utils`: date, pricing, and record helpers
+- `__tests__`: persistence, recovery, date, and pricing checks
 
-## Congratulations! :tada:
+## Checks
 
-You've successfully run and modified your React Native App. :partying_face:
+```sh
+npx tsc --noEmit
+npm test -- --runInBand
+npm run lint
+```
 
-### Now what?
+Learning links come from [Learn to Skate USA](https://www.learntoskateusa.com/adults) and [U.S. Figure Skating](https://usfigureskating.org/sports/2025/10/15/learn-to-skate.aspx). Videos open externally; video playback requires an internet connection.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Assets use descriptive English filenames. Unused images and the React Native new-app-screen dependency have been removed. Existing saved data migrates automatically to include a separate resource bookmark list.
 
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The iOS app uses `UISceneDelegate` with a scene-bound window so it can launch under iOS 27 and resize with the active scene. Foldable layouts respond to window dimensions rather than model-name detection.
