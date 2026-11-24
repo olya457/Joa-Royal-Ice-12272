@@ -1,6 +1,8 @@
 import { MotionPressable as Pressable } from './motion';
 import React from 'react';
 import {
+  Image,
+  ImageSourcePropType,
   ImageBackground,
   ScrollView,
   StyleSheet,
@@ -91,7 +93,6 @@ export const s = StyleSheet.create({
     flexWrap: 'wrap',
   },
   flex: { flex: 1 },
-  image: { width: '100%', aspectRatio: 1.4, maxHeight: 420, borderRadius: 23 },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 8 },
   input: {
     backgroundColor: '#1c1529',
@@ -226,6 +227,31 @@ export function IconButton({
     >
       <Icon name={name} size={20} />
     </Pressable>
+  );
+}
+export function DetailImage({
+  source,
+  aspectRatio = 1.4,
+}: {
+  source: ImageSourcePropType;
+  aspectRatio?: number;
+}) {
+  return (
+    <View
+      style={{
+        width: '100%',
+        aspectRatio,
+        maxHeight: 420,
+        borderRadius: 23,
+        overflow: 'hidden',
+      }}
+    >
+      <Image
+        source={source}
+        resizeMode="cover"
+        style={{ width: '100%', height: '100%', position: 'absolute' }}
+      />
+    </View>
   );
 }
 export function Page({

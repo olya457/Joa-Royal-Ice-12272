@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   Back,
+  DetailImage,
   Button,
   Chips,
   colors,
@@ -134,7 +135,7 @@ export function FoodScreen({ route, navigation }: Props<'Food'>) {
   return (
     <Page>
       <Back label="Cafe" onPress={() => navigation.goBack()} />
-      <Image source={images[item.image]} style={s.image} />
+      <DetailImage source={images[item.image]} />
       <Text style={s.label}>{item.category}</Text>
       <Text style={s.h2}>{item.name}</Text>
       <Text style={s.body}>{item.description}</Text>

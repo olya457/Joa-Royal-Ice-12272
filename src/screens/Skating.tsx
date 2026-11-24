@@ -9,6 +9,7 @@ import rinks from '../data/rinks.json';
 import { images } from '../data/images';
 import {
   Back,
+  DetailImage,
   Button,
   Counter,
   Heading,
@@ -121,7 +122,7 @@ export function RinkScreen({ route, navigation }: Props<'Rink'>) {
   return (
     <Page>
       <Back label="Skating" onPress={() => navigation.goBack()} />
-      <Image source={images[rink.image]} style={s.image} />
+      <DetailImage source={images[rink.image]} />
       <Text style={s.label}>{rink.tag}</Text>
       <Text style={s.h2}>{rink.name}</Text>
       <Text style={s.body}>{rink.description}</Text>

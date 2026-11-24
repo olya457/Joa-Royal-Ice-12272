@@ -1,6 +1,12 @@
 import { MotionPressable as Pressable } from '../components/motion';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  ScrollView,
+  Pressable as NativePressable,
+  Text,
+  View,
+} from 'react-native';
 import {
   DarkTheme,
   NavigationContainer,
@@ -10,11 +16,11 @@ import {
   createNativeStackNavigator,
   NativeStackNavigationProp,
 } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  BottomTabBarProps,
+  createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, Icon, IconButton, s } from '../components/ui';
 import { useApp } from '../state/AppContext';
 import { Onboarding, Splash } from '../screens/Welcome';
@@ -31,8 +37,8 @@ import {
 import { MapScreen } from '../screens/Map';
 import { RulesScreen, SettingsScreen } from '../screens/Settings';
 import { LibraryScreen, ResourceScreen } from '../screens/Library';
-import { useLayout } from '../hooks/useLayout';
 import { useMotion } from '../components/motion';
+import { useLayout } from '../hooks/useLayout';
 import { Routes } from './types';
 const Stack = createNativeStackNavigator<Routes>();
 const Tab = createBottomTabNavigator();
@@ -103,39 +109,154 @@ function Header({ section = 'Skating' }: { section?: string }) {
     </SafeAreaView>
   );
 }
+function FloatingNavigation({
+  active,
+  onSelect,
+  onLongPress,
+}: {
+  active: string;
+  onSelect: (name: (typeof names)[number]) => void;
+  onLongPress?: (name: (typeof names)[number]) => void;
+}) {
+  const { railWidth, insets } = useLayout();
+  const side = railWidth > 0;
+  return (
+    <SafeAreaView
+      edges={['left', 'right']}
+      style={{
+        height: side ? '100%' : 100,
+        width: side ? 100 + insets.left : undefined,
+        backgroundColor: colors.bg,
+      }}
+    >
+      <View
+        style={{
+          position: 'absolute',
+          bottom: 20,
+          top: side ? insets.top + 20 : undefined,
+          left: side ? insets.left + 20 : 20,
+          right: side ? 16 : 20,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <View
+          style={{
+            width: side ? 64 : '100%',
+            maxWidth: 460,
+            height: side ? '100%' : 64,
+            maxHeight: side ? 320 : undefined,
+            flexDirection: side ? 'column' : 'row',
+            alignItems: 'center',
+            paddingHorizontal: 8,
+            paddingVertical: side ? 8 : 0,
+            borderRadius: 32,
+            borderWidth: 1,
+            borderColor: '#49325f',
+            backgroundColor: '#20152f',
+            shadowColor: '#000',
+            shadowOpacity: 0.3,
+            shadowRadius: 12,
+            shadowOffset: { width: 0, height: 5 },
+            elevation: 8,
+          }}
+        >
+          <ScrollView
+            horizontal={!side}
+            scrollEnabled={side}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+            style={{ flex: 1, width: '100%' }}
+            contentContainerStyle={{
+              flexGrow: 1,
+              flexDirection: side ? 'column' : 'row',
+              alignItems: 'center',
+              minHeight: side ? 280 : undefined,
+            }}
+          >
+            {names.map(name => (
+              <NativePressable
+                key={name}
+                accessibilityRole="tab"
+                accessibilityLabel={name}
+                accessibilityState={{ selected: name === active }}
+                onPress={() => onSelect(name)}
+                onLongPress={() => onLongPress?.(name)}
+                style={({ pressed }) => ({
+                  flex: 1,
+                  height: 56,
+                  minHeight: 48,
+                  width: side ? 48 : undefined,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  opacity: pressed ? 0.7 : 1,
+                })}
+              >
+                <View
+                  style={{
+                    width: 46,
+                    height: 46,
+                    borderRadius: 23,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor:
+                      name === active ? '#8550dc' : 'transparent',
+                  }}
+                >
+                  <Icon
+                    name={name}
+                    size={25}
+                    color={name === active ? '#ffffff' : '#b9accd'}
+                  />
+                </View>
+              </NativePressable>
+            ))}
+          </ScrollView>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
+function MainTabBar({ state, navigation }: BottomTabBarProps) {
+  return (
+    <FloatingNavigation
+      active={state.routes[state.index].name}
+      onSelect={name => {
+        const route = state.routes.find(item => item.name === name);
+        if (!route) {
+          return;
+        }
+        const event = navigation.emit({
+          type: 'tabPress',
+          target: route.key,
+          canPreventDefault: true,
+        });
+        if (
+          name !== state.routes[state.index].name &&
+          !event.defaultPrevented
+        ) {
+          navigation.navigate(name);
+        }
+      }}
+      onLongPress={name => {
+        const route = state.routes.find(item => item.name === name);
+        if (route) {
+          navigation.emit({ type: 'tabLongPress', target: route.key });
+        }
+      }}
+    />
+  );
+}
 function Tabs() {
-  const { railWidth } = useLayout();
-  const wide = railWidth > 0;
   const motion = useMotion();
-  const insets = useSafeAreaInsets();
+  const { railWidth } = useLayout();
   return (
     <Tab.Navigator
+      tabBar={props => <MainTabBar {...props} />}
       screenOptions={({ route }) => ({
         header: () => <Header section={route.name} />,
         animation: motion ? 'fade' : 'none',
-        tabBarPosition: wide ? 'left' : 'bottom',
-        tabBarLabelPosition: 'below-icon',
-        tabBarStyle: {
-          backgroundColor: '#160e25',
-          borderTopColor: colors.border,
-          height: wide ? undefined : 64 + insets.bottom,
-          width: wide ? railWidth : undefined,
-        },
-        tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 10, marginBottom: 5 },
-        tabBarIcon: ({ focused }) => (
-          <View
-            style={{
-              backgroundColor: focused ? '#352050' : 'transparent',
-              paddingHorizontal: 15,
-              paddingVertical: 4,
-              borderRadius: 16,
-            }}
-          >
-            <Icon name={route.name} size={21} />
-          </View>
-        ),
+        tabBarPosition: railWidth > 0 ? 'left' : 'bottom',
       })}
     >
       <Tab.Screen name="Skating" component={SkatingScreen} />
@@ -147,57 +268,17 @@ function Tabs() {
   );
 }
 function DetailTabs({ section }: { section: string }) {
-  const { railWidth } = useLayout();
-  const wide = railWidth > 0;
   const navigation = useNavigation<NativeStackNavigationProp<Routes>>();
-  const insets = useSafeAreaInsets();
   return (
-    <View
-      style={{
-        flexDirection: wide ? 'column' : 'row',
-        width: wide ? railWidth + insets.left : undefined,
-        paddingLeft: insets.left,
-        paddingRight: wide ? 0 : insets.right,
-        paddingTop: 10,
-        paddingBottom: Math.max(insets.bottom, 12),
-        borderTopWidth: 1,
-        borderColor: colors.border,
-        backgroundColor: '#160e25',
-      }}
-    >
-      {names.map(name => (
-        <Pressable
-          key={name}
-          accessibilityRole="tab"
-          accessibilityState={{ selected: name === section }}
-          onPress={() => navigation.popTo('Tabs', { screen: name })}
-          style={{
-            flex: wide ? undefined : 1,
-            minHeight: 64,
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: 6,
-          }}
-        >
-          <View
-            style={{
-              paddingHorizontal: 13,
-              paddingVertical: 4,
-              borderRadius: 18,
-              backgroundColor: section === name ? '#352050' : 'transparent',
-            }}
-          >
-            <Icon name={name} size={20} />
-          </View>
-          <Text style={{ color: colors.muted, fontSize: 10 }}>{name}</Text>
-        </Pressable>
-      ))}
-    </View>
+    <FloatingNavigation
+      active={section}
+      onSelect={name => navigation.popTo('Tabs', { screen: name })}
+    />
   );
 }
 export function AppNavigator() {
-  const layout = useLayout();
   const motion = useMotion();
+  const { railWidth } = useLayout();
   const { data, ready } = useApp();
   const [splash, setSplash] = useState(true);
   const finish = useCallback(() => setSplash(false), []);
@@ -250,6 +331,13 @@ export function AppNavigator() {
           contentStyle: { backgroundColor: colors.bg },
         })}
         screenLayout={({ children, route }) => {
+          if (route.name === 'Settings') {
+            return (
+              <SafeAreaView style={s.screen} edges={['top', 'bottom']}>
+                {children}
+              </SafeAreaView>
+            );
+          }
           const section =
             ['Food', 'Cart', 'Orders'].includes(route.name) ||
             (route.name === 'Receipt' && route.params?.kind === 'order')
@@ -263,16 +351,18 @@ export function AppNavigator() {
             <View
               style={[
                 s.screen,
-                { flexDirection: layout.railWidth > 0 ? 'row' : 'column' },
+                {
+                  flexDirection:
+                    route.name !== 'Tabs' && railWidth > 0
+                      ? 'row-reverse'
+                      : 'column',
+                },
               ]}
             >
-              {route.name !== 'Tabs' && layout.railWidth > 0 && (
-                <DetailTabs key="wide-nav" section={section} />
-              )}
               <View key="screen-content" style={s.flex}>
                 {children}
               </View>
-              {route.name !== 'Tabs' && !layout.railWidth && (
+              {route.name !== 'Tabs' && (
                 <DetailTabs key="bottom-nav" section={section} />
               )}
             </View>
@@ -296,7 +386,11 @@ export function AppNavigator() {
         <Stack.Screen name="Saved" component={SavedScreen} />
         <Stack.Screen name="Library" component={LibraryScreen} />
         <Stack.Screen name="Resource" component={ResourceScreen} />
-        <Stack.Screen name="Settings" component={SettingsScreen} />
+        <Stack.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{ headerShown: false }}
+        />
         <Stack.Screen name="Rules" component={RulesScreen} />
       </Stack.Navigator>
     </NavigationContainer>

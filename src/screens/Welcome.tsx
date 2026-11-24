@@ -1,6 +1,13 @@
 import { MotionPressable as Pressable } from '../components/motion';
 import React, { useEffect, useState } from 'react';
-import { Image, ImageBackground, ScrollView, Text, View } from 'react-native';
+import {
+  Image,
+  ImageBackground,
+  ScrollView,
+  StatusBar,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Gradient as LinearGradient } from '../components/ui';
 import { useLayout } from '../hooks/useLayout';
@@ -13,6 +20,15 @@ const html = `<html><meta name="viewport" content="width=device-width,initial-sc
 export function Splash({ onFinish }: { onFinish: () => void }) {
   const { width, height, insets } = useLayout();
   const motion = useMotion();
+  const logoSize = Math.min(width - 40, height * 0.415, 420);
+  const titleGap = Math.min(60, height * 0.07);
+  const logoTop = Math.max(
+    insets.top + 16,
+    Math.min(
+      height * 0.272,
+      height - insets.bottom - logoSize - titleGap - 112,
+    ),
+  );
   useEffect(() => {
     const timeout = setTimeout(onFinish, 4000);
     return () => clearTimeout(timeout);
@@ -21,33 +37,51 @@ export function Splash({ onFinish }: { onFinish: () => void }) {
     <ImageBackground
       source={images['royal-ice-splash-background.png']}
       style={s.screen}
+      resizeMode="cover"
+      blurRadius={2}
     >
+      <StatusBar hidden />
       <LinearGradient
-        colors={['#09061988', '#18092b22', '#0c061d99']}
+        colors={['#09061966', '#18092b33', '#0c061d88']}
         style={{
           flex: 1,
-          justifyContent: 'center',
-          padding: 20,
+          paddingTop: logoTop,
           paddingLeft: 20 + insets.left,
           paddingRight: 20 + insets.right,
         }}
       >
         <Image
           source={images['royal-ice-emblem.png']}
+          resizeMode="contain"
           style={{
-            width: Math.min(width - 40, height * 0.54, 420),
-            aspectRatio: 1,
-            borderRadius: 30,
+            width: logoSize,
+            height: logoSize,
+            flexShrink: 0,
+            borderRadius: logoSize * 0.08,
             alignSelf: 'center',
           }}
         />
-        <Text style={[s.title, { textAlign: 'center', marginTop: 48 }]}>
+        <Text
+          maxFontSizeMultiplier={1.2}
+          style={{
+            color: '#fff',
+            fontSize: 30,
+            lineHeight: 38,
+            fontWeight: '500',
+            textAlign: 'center',
+            marginTop: titleGap,
+          }}
+        >
           Joa Casino Ice
         </Text>
       </LinearGradient>
-      <WinterAtmosphere />
       <View
-        style={{ position: 'absolute', bottom: 24, width: '100%', height: 50 }}
+        style={{
+          position: 'absolute',
+          bottom: Math.max(insets.bottom, 18),
+          width: '100%',
+          height: 40,
+        }}
       >
         <WebView
           source={{

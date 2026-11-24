@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Image, Share, Text } from 'react-native';
+import { Share, Text } from 'react-native';
 import {
   Back,
+  DetailImage,
   Button,
   Chips,
   Heading,
@@ -66,10 +67,7 @@ export function LibraryScreen({ navigation }: Props<'Library'>) {
       <ResponsiveGrid>
         {filtered.map(item => (
           <Panel key={item.id}>
-            <Image
-              source={images[item.image]}
-              style={[s.image, { aspectRatio: 1.9 }]}
-            />
+            <DetailImage source={images[item.image]} aspectRatio={1.9} />
             <Text style={s.label}>{item.kind} · English</Text>
             <Text style={s.h2}>{item.title}</Text>
             <Text style={s.small}>
@@ -101,7 +99,7 @@ export function ResourceScreen({ route, navigation }: Props<'Resource'>) {
   return (
     <Page>
       <Back label="Library" onPress={() => navigation.goBack()} />
-      <Image source={images[item.image]} style={s.image} />
+      <DetailImage source={images[item.image]} />
       <Text style={s.label}>
         {item.kind} · English · {item.topic}
       </Text>

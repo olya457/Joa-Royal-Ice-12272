@@ -30,7 +30,14 @@ test('adapts repeatedly between narrow, expanded, and landscape windows', () => 
     wide: false,
     columns: 1,
   });
-  expect(getLayout(900, 430)).toMatchObject({ wide: true, short: true });
+  expect(getLayout(900, 430)).toMatchObject({
+    wide: true,
+    short: true,
+    railWidth: 80,
+  });
+  expect(getLayout(678, 466)).toMatchObject({ railWidth: 80 });
+  expect(getLayout(466, 678)).toMatchObject({ railWidth: 0 });
+  expect(getLayout(568, 320, 1.8)).toMatchObject({ railWidth: 80 });
   expect(getLayout(900, 1100, 1.8)).toMatchObject({ wide: false, columns: 1 });
 });
 

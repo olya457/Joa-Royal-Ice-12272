@@ -55,13 +55,21 @@ const locations = [
   })),
 ];
 export function MapScreen() {
-  const { wide, height } = useLayout();
+  const { wide, height, width, gutter, maxWidth } = useLayout();
   const navigation = useNavigation<NativeStackNavigationProp<Routes>>();
   const route = useRoute<RouteProp<{ Map: { selectedId?: string } }, 'Map'>>();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [selected, setSelected] = useState('');
   const [zoom, setZoom] = useState(1);
+  const [viewportWidth, setViewportWidth] = useState(
+    Math.min(width, maxWidth) - gutter * 2 - 2,
+  );
+  const canvasWidth = viewportWidth * zoom;
+  const mapPadding = 12 * zoom;
+  const mapGap = 10 * zoom;
+  const cellWidth = (canvasWidth - mapPadding * 2 - 8 - mapGap) / 2;
+  const cellHeight = 100 * zoom;
   const page = useRef<ScrollView>(null);
   const handledLocation = useRef<string | undefined>(undefined);
   const vertical = useRef<ScrollView>(null);
@@ -78,16 +86,28 @@ export function MapScreen() {
       page.current?.scrollTo({ y: 180, animated: true });
       const index = locations.findIndex(value => value.id === id);
       vertical.current?.scrollTo({
-        y: Math.floor(index / 2) * 106 * zoom,
+        y: mapPadding + Math.floor(index / 2) * (cellHeight + mapGap),
         animated: true,
       });
       horizontal.current?.scrollTo({
-        x: (index % 2) * 218 * zoom,
+        x: Math.max(
+          0,
+          Math.min(
+            canvasWidth - viewportWidth,
+            mapPadding +
+              (index % 2) * (cellWidth + mapGap) +
+              cellWidth / 2 -
+              viewportWidth / 2,
+          ),
+        ),
         animated: true,
       });
     },
-    [zoom],
+    [mapPadding, cellHeight, mapGap, canvasWidth, viewportWidth, cellWidth],
   );
+  useEffect(() => {
+    horizontal.current?.scrollTo({ x: 0, animated: false });
+  }, [viewportWidth, zoom]);
   useEffect(() => {
     if (
       route.params?.selectedId &&
@@ -116,24 +136,60 @@ export function MapScreen() {
         Palace overview · Schematic map, without live GPS.
       </Text>
       <View
+        onLayout={event =>
+          setViewportWidth(Math.max(1, event.nativeEvent.layout.width - 2))
+        }
         style={[
           s.card,
           { height: Math.min(wide ? 620 : 420, Math.max(260, height * 0.6)) },
         ]}
       >
-        <ScrollView ref={vertical} nestedScrollEnabled>
-          <ScrollView ref={horizontal} horizontal nestedScrollEnabled>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: 8,
+            borderBottomWidth: 1,
+            borderColor: colors.border,
+          }}
+        >
+          <Text style={[s.small, { marginLeft: 8 }]}>
+            Palace map · {Math.round(zoom * 100)}%
+          </Text>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <IconButton
+              name="minus"
+              label="Zoom out"
+              disabled={zoom <= 1}
+              onPress={() => setZoom(value => Math.max(1, value - 0.2))}
+            />
+            <IconButton
+              name="plus"
+              label="Zoom in"
+              disabled={zoom >= 2}
+              onPress={() => setZoom(value => Math.min(2, value + 0.2))}
+            />
+          </View>
+        </View>
+        <ScrollView ref={vertical} nestedScrollEnabled style={{ flex: 1 }}>
+          <ScrollView
+            ref={horizontal}
+            horizontal
+            nestedScrollEnabled
+            scrollEnabled={zoom > 1}
+          >
             <View
               style={{
-                width: 520 * zoom,
-                padding: 28 * zoom,
-                gap: 10 * zoom,
+                width: canvasWidth,
+                padding: mapPadding,
+                gap: mapGap,
                 backgroundColor: '#231630',
                 flexDirection: 'row',
                 flexWrap: 'wrap',
-                borderWidth: 6,
+                borderWidth: 4,
                 borderColor: '#54376e',
-                borderRadius: 48,
+                borderRadius: 24,
               }}
             >
               {locations.map(location => (
@@ -143,8 +199,8 @@ export function MapScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={location.name}
                   style={{
-                    width: 210 * zoom,
-                    height: 96 * zoom,
+                    width: cellWidth,
+                    height: cellHeight,
                     opacity: filtered.some(value => value.id === location.id)
                       ? 1
                       : 0.22,
@@ -168,6 +224,7 @@ export function MapScreen() {
                     }}
                   >
                     <Icon
+                      size={23 * zoom}
                       name={
                         location.category === 'Ice Rinks'
                           ? 'Skating'
@@ -185,6 +242,7 @@ export function MapScreen() {
                           color: 'white',
                           textAlign: 'center',
                           fontSize: 12 * zoom,
+                          lineHeight: 18 * zoom,
                         },
                       ]}
                     >
@@ -196,20 +254,6 @@ export function MapScreen() {
             </View>
           </ScrollView>
         </ScrollView>
-        <View style={{ position: 'absolute', right: 12, top: 12, gap: 8 }}>
-          <IconButton
-            name="plus"
-            label="Zoom in"
-            disabled={zoom >= 1.6}
-            onPress={() => setZoom(Math.min(1.6, zoom + 0.2))}
-          />
-          <IconButton
-            name="minus"
-            label="Zoom out"
-            disabled={zoom <= 0.6}
-            onPress={() => setZoom(Math.max(0.6, zoom - 0.2))}
-          />
-        </View>
       </View>
       {item && (
         <Panel style={{ backgroundColor: colors.panel }}>

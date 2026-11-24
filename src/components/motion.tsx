@@ -170,6 +170,7 @@ export function MotionPressable({
   ...props
 }: React.ComponentProps<typeof Pressable>) {
   const enabled = useMotion();
+  const [pressed, setPressed] = useState(false);
   const scale = useRef(new Animated.Value(1)).current;
   const animate = (value: number) => {
     Animated.spring(scale, {
@@ -190,17 +191,19 @@ export function MotionPressable({
     <AnimatedPressable
       {...props}
       onPressIn={event => {
+        setPressed(true);
         if (enabled) {
           animate(0.975);
         }
         onPressIn?.(event);
       }}
       onPressOut={event => {
+        setPressed(false);
         animate(1);
         onPressOut?.(event);
       }}
-      style={state => [
-        typeof style === 'function' ? style(state) : style,
+      style={[
+        typeof style === 'function' ? style({ pressed }) : style,
         { transform: [{ scale }] },
       ]}
     />

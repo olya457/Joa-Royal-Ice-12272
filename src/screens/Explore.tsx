@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   Back,
+  DetailImage,
   Button,
   Chips,
   colors,
@@ -78,7 +79,7 @@ export function ActivityScreen({ route, navigation }: Props<'Activity'>) {
   return (
     <Page>
       <Back label="Activities" onPress={() => navigation.goBack()} />
-      <Image source={images[item.image]} style={s.image} />
+      <DetailImage source={images[item.image]} />
       <Text style={s.label}>{item.category}</Text>
       <Text style={s.h2}>{item.name}</Text>
       <Text style={s.body}>{item.description}</Text>
@@ -237,7 +238,7 @@ export function LessonScreen({ route, navigation }: Props<'Lesson'>) {
   return (
     <Page>
       <Back label="Academy" onPress={() => navigation.goBack()} />
-      <Image source={images['royal-grand-rink.png']} style={s.image} />
+      <DetailImage source={images['royal-grand-rink.png']} />
       <Text style={s.label}>
         {item.category} lessons · {item.duration} min
       </Text>
