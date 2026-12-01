@@ -15,7 +15,7 @@ export function SettingsScreen({ navigation }: Props<'Settings'>) {
         onPress={() => navigation.navigate('Library')}
       />
       <Panel>
-        <Text style={s.h3}>Joa Casino Royal Ice</Text>
+        <Text style={s.h3}>Joa Royal Ice</Text>
         <Text style={s.body}>
           Your winter companion. Explore the palace, plan your visit, and learn
           to skate.

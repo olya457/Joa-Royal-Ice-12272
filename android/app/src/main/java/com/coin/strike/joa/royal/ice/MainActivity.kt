@@ -1,4 +1,4 @@
-package com.joacasinoroyalice
+package com.coin.strike.joa.royal.ice
 
 import android.os.Bundle
 import com.swmansion.rnscreens.fragment.restoration.RNScreensFragmentFactory

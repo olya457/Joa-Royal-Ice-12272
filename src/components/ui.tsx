@@ -295,7 +295,7 @@ export function Page({
             }}
           >
             <Text style={s.small}>
-              ROYAL ICE · A little winter magic. By Casino Joa ↗
+              ROYAL ICE · A little winter magic. By Joa ↗
             </Text>
           </View>
         </Reveal>

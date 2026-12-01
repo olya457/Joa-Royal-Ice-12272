@@ -1,4 +1,4 @@
-package com.joacasinoroyalice
+package com.coin.strike.joa.royal.ice
 
 import android.app.Application
 import com.facebook.react.PackageList

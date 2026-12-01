@@ -73,7 +73,7 @@ function Header({ section = 'Skating' }: { section?: string }) {
             {section === 'Cafe' ? 'WINTER CAFE' : 'ROYAL ICE SKATING PALACE'}
           </Text>
           <Text style={[s.small, { fontSize: 10 }]}>
-            Organized by Casino Joa
+            Organized by Joa
           </Text>
         </View>
         <IconButton

@@ -72,7 +72,7 @@ export function Splash({ onFinish }: { onFinish: () => void }) {
             marginTop: titleGap,
           }}
         >
-          Joa Casino Ice
+          Joa Royal Ice
         </Text>
       </LinearGradient>
       <View
@@ -107,7 +107,7 @@ const slides = [
     image: 'royal-ice-palace-entrance.png',
     icon: 'crown',
     eyebrow: 'A world of winter wonder',
-    title: 'Welcome to Royal Ice Palace',
+    title: 'Welcome to Joa Royal Ice',
     body: 'Enter a spectacular winter entertainment destination filled with elegant ice skating arenas, illuminated attractions, and unforgettable royal experiences.',
   },
   {
@@ -176,7 +176,7 @@ export function Onboarding() {
             >
               <Icon name="crown" size={18} />
               <Text style={[s.label, { color: 'white', letterSpacing: 1 }]}>
-                Royal Ice Palace
+                Joa Royal Ice
               </Text>
             </View>
             <View
@@ -212,7 +212,7 @@ export function Onboarding() {
             {slide.body}
           </Text>
           <Text style={[s.body, compact && { fontSize: 13, lineHeight: 22 }]}>
-            Organized by Casino Joa
+            Organized by Joa
           </Text>
           <View style={s.row}>
             {slides.map((_, i) => (
