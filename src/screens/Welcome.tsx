@@ -16,7 +16,7 @@ import { WebView } from 'react-native-webview';
 import { images } from '../data/images';
 import { Button, colors, Icon, s } from '../components/ui';
 import { perform, useApp } from '../state/AppContext';
-const html = `<html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:transparent;display:flex;align-items:center;justify-content:center;height:100vh}.bar{width:160px;height:4px;background:#ffffff22;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#ae59ff,white);animation:load 4s linear forwards}@keyframes load{from{width:0}to{width:100%}}</style><div class="bar"><div class="fill"></div></div><script>setTimeout(()=>window.ReactNativeWebView.postMessage('complete'),4000)</script></html>`;
+const html = `<html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:transparent;display:flex;align-items:center;justify-content:center;height:100vh}.bar{width:160px;height:4px;background:#ffffff22;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#6cd3ff,white);animation:load 4s linear forwards}@keyframes load{from{width:0}to{width:100%}}</style><div class="bar"><div class="fill"></div></div><script>setTimeout(()=>window.ReactNativeWebView.postMessage('complete'),4000)</script></html>`;
 export function Splash({ onFinish }: { onFinish: () => void }) {
   const { width, height, insets } = useLayout();
   const motion = useMotion();
@@ -34,15 +34,10 @@ export function Splash({ onFinish }: { onFinish: () => void }) {
     return () => clearTimeout(timeout);
   }, [onFinish]);
   return (
-    <ImageBackground
-      source={images['royal-ice-splash-background.png']}
-      style={s.screen}
-      resizeMode="cover"
-      blurRadius={2}
-    >
+    <View style={s.screen}>
       <StatusBar hidden />
       <LinearGradient
-        colors={['#09061966', '#18092b33', '#0c061d88']}
+        colors={['#061426', '#103654', '#061426']}
         style={{
           flex: 1,
           paddingTop: logoTop,
@@ -51,7 +46,7 @@ export function Splash({ onFinish }: { onFinish: () => void }) {
         }}
       >
         <Image
-          source={images['royal-ice-emblem.png']}
+          source={images['crystal-ice-palace-splash.png']}
           resizeMode="contain"
           style={{
             width: logoSize,
@@ -72,7 +67,7 @@ export function Splash({ onFinish }: { onFinish: () => void }) {
             marginTop: titleGap,
           }}
         >
-          Joa Royal Ice
+          Crystal Ice Palace
         </Text>
       </LinearGradient>
       <View
@@ -99,7 +94,7 @@ export function Splash({ onFinish }: { onFinish: () => void }) {
           style={{ backgroundColor: 'transparent' }}
         />
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 const slides = [
@@ -107,7 +102,7 @@ const slides = [
     image: 'royal-ice-palace-entrance.png',
     icon: 'crown',
     eyebrow: 'A world of winter wonder',
-    title: 'Welcome to Joa Royal Ice',
+    title: 'Welcome to Crystal Ice Palace',
     body: 'Enter a spectacular winter entertainment destination filled with elegant ice skating arenas, illuminated attractions, and unforgettable royal experiences.',
   },
   {
@@ -157,7 +152,7 @@ export function Onboarding() {
           }}
         >
           <LinearGradient
-            colors={['transparent', '#0d081b00', colors.bg]}
+            colors={['transparent', '#06142600', colors.bg]}
             style={{ flex: 1, padding: 24, justifyContent: 'space-between' }}
           >
             <View
@@ -166,22 +161,22 @@ export function Onboarding() {
                 {
                   marginTop: 30,
                   alignSelf: 'flex-start',
-                  backgroundColor: '#160e28bb',
+                  backgroundColor: '#0a223bbb',
                   padding: 12,
                   borderRadius: 30,
                   borderWidth: 1,
-                  borderColor: '#716083',
+                  borderColor: '#4b7395',
                 },
               ]}
             >
               <Icon name="crown" size={18} />
               <Text style={[s.label, { color: 'white', letterSpacing: 1 }]}>
-                Joa Royal Ice
+                Crystal Ice Palace
               </Text>
             </View>
             <View
               style={{
-                backgroundColor: '#302044',
+                backgroundColor: '#153952',
                 padding: 16,
                 borderRadius: 18,
                 alignSelf: 'flex-start',
@@ -212,7 +207,7 @@ export function Onboarding() {
             {slide.body}
           </Text>
           <Text style={[s.body, compact && { fontSize: 13, lineHeight: 22 }]}>
-            Organized by Joa
+            Crystal Ice Palace · Winter experiences
           </Text>
           <View style={s.row}>
             {slides.map((_, i) => (
@@ -221,7 +216,7 @@ export function Onboarding() {
                 style={{
                   width: index === i ? 32 : 8,
                   height: 6,
-                  backgroundColor: index === i ? colors.accent : '#635273',
+                  backgroundColor: index === i ? colors.accent : '#45647e',
                   borderRadius: 4,
                 }}
               />

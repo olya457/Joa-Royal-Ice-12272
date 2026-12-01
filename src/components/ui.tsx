@@ -36,13 +36,13 @@ export function Gradient({
 }
 
 export const colors = {
-  bg: '#0d081b',
-  card: '#1b122e',
-  panel: '#281a3e',
-  text: '#fbf9ff',
-  muted: '#bdb3ce',
-  accent: '#cbb7ff',
-  border: '#382a4c',
+  bg: '#061426',
+  card: '#0d223b',
+  panel: '#15324f',
+  text: '#f3f9ff',
+  muted: '#b5cbe0',
+  accent: '#91dcff',
+  border: '#294965',
 };
 export const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
@@ -95,7 +95,7 @@ export const s = StyleSheet.create({
   flex: { flex: 1 },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 8 },
   input: {
-    backgroundColor: '#1c1529',
+    backgroundColor: '#0a1d33',
     borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 16,
@@ -169,7 +169,7 @@ export function Button({
       })}
     >
       <Gradient
-        colors={secondary ? ['#231b30', '#231b30'] : ['#9a63ed', '#713bd0']}
+        colors={secondary ? ['#173651', '#173651'] : ['#176da8', '#145283']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{
@@ -218,7 +218,7 @@ export function IconButton({
         height: 44,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#21182d',
+        backgroundColor: '#122d47',
         borderRadius: 13,
         borderWidth: 1,
         borderColor: colors.border,
@@ -295,7 +295,7 @@ export function Page({
             }}
           >
             <Text style={s.small}>
-              ROYAL ICE · A little winter magic. By Joa ↗
+              CRYSTAL ICE PALACE · A little winter magic ↗
             </Text>
           </View>
         </Reveal>
@@ -365,13 +365,13 @@ export function Hero({
         style={{ height: 266, borderRadius: 23, overflow: 'hidden' }}
       >
         <Gradient
-          colors={['#0d081b05', '#0d081b00', '#0d081bf5']}
+          colors={['#06142605', '#06142600', '#061426f5']}
           style={{ flex: 1, padding: 20, justifyContent: 'space-between' }}
         >
           <Text
             style={{
               color: 'white',
-              backgroundColor: '#231630bb',
+              backgroundColor: '#102a44bb',
               borderRadius: 20,
               padding: 9,
               alignSelf: 'flex-start',
@@ -386,7 +386,7 @@ export function Hero({
               <Text
                 style={[
                   s.body,
-                  { color: '#eee5ff', lineHeight: 20, marginTop: 8 },
+                  { color: '#e7f5ff', lineHeight: 20, marginTop: 8 },
                 ]}
               >
                 {description}
@@ -432,9 +432,9 @@ export function Chips({
             paddingHorizontal: 17,
             paddingVertical: 13,
             borderWidth: 1,
-            borderColor: item === value ? '#ae83ff' : colors.border,
+            borderColor: item === value ? '#91dcff' : colors.border,
             borderRadius: 25,
-            backgroundColor: item === value ? '#2b1949' : 'transparent',
+            backgroundColor: item === value ? '#174666' : 'transparent',
           }}
         >
           <Text style={s.body}>{item}</Text>

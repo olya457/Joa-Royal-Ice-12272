@@ -67,7 +67,7 @@ export function SkatingScreen() {
                   position: 'absolute',
                   top: 16,
                   left: 16,
-                  backgroundColor: '#21132cce',
+                  backgroundColor: '#0b2540ce',
                   borderRadius: 20,
                   padding: 10,
                 }}

@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.coin.strike.joa.royal.ice"
+    namespace "com.coin.strike.crystal.ice.palace"
     defaultConfig {
-        applicationId "com.coin.strike.joa.royal.ice"
+        applicationId "com.coin.strike.crystal.ice.palace"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

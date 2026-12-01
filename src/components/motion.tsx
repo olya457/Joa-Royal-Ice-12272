@@ -136,7 +136,7 @@ export function WinterAtmosphere({ active = true }: { active?: boolean }) {
             top: `${(i * 17) % 85}%`,
             width: i % 3 === 0 ? 4 : 2,
             height: i % 3 === 0 ? 4 : 2,
-            backgroundColor: '#d8c7ff',
+            backgroundColor: '#d3efff',
             borderRadius: 4,
             opacity: drift.interpolate({
               inputRange: [0, 0.2, 0.8, 1],

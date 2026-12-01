@@ -1,5 +1,6 @@
 import { ImageSourcePropType } from 'react-native';
 export const images: Record<string, ImageSourcePropType> = {
+  'crystal-ice-palace-splash.png': require('../assets/crystal-ice-palace-splash.png'),
   'aurora-crystal-rink.png': require('../assets/aurora-crystal-rink.png'),
   'caramel-cappuccino.png': require('../assets/caramel-cappuccino.png'),
   'chicken-nuggets.png': require('../assets/chicken-nuggets.png'),

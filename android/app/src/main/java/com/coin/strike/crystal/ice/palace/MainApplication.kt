@@ -1,4 +1,4 @@
-package com.coin.strike.joa.royal.ice
+package com.coin.strike.crystal.ice.palace
 
 import android.app.Application
 import com.facebook.react.PackageList

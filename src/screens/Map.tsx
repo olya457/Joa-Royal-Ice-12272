@@ -184,11 +184,11 @@ export function MapScreen() {
                 width: canvasWidth,
                 padding: mapPadding,
                 gap: mapGap,
-                backgroundColor: '#231630',
+                backgroundColor: '#102a44',
                 flexDirection: 'row',
                 flexWrap: 'wrap',
                 borderWidth: 4,
-                borderColor: '#54376e',
+                borderColor: '#375f80',
                 borderRadius: 24,
               }}
             >
@@ -209,14 +209,14 @@ export function MapScreen() {
                   <LinearGradient
                     colors={
                       location.id === selected
-                        ? ['#a338ff', '#7f18ef']
-                        : ['#705091', '#3c2857']
+                        ? ['#197bb8', '#135b91']
+                        : ['#36658a', '#1b3a57']
                     }
                     style={{
                       flex: 1,
                       borderRadius: 13,
                       borderWidth: 1,
-                      borderColor: '#a88ac4',
+                      borderColor: '#7ca9cb',
                       justifyContent: 'center',
                       alignItems: 'center',
                       padding: 10,

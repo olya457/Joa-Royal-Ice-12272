@@ -41,7 +41,7 @@ export function ReceiptScreen({ route, navigation }: Props<'Receipt'>) {
         }
       />
       <LinearGradient
-        colors={['#301c49', '#151020']}
+        colors={['#123959', '#091b30']}
         style={{
           borderRadius: 25,
           borderWidth: 1,
@@ -52,7 +52,7 @@ export function ReceiptScreen({ route, navigation }: Props<'Receipt'>) {
         }}
       >
         <View
-          style={{ padding: 19, backgroundColor: '#4a2d70', borderRadius: 40 }}
+          style={{ padding: 19, backgroundColor: '#20577e', borderRadius: 40 }}
         >
           <Icon name="check" size={27} />
         </View>
@@ -102,7 +102,7 @@ export function ReceiptScreen({ route, navigation }: Props<'Receipt'>) {
             })
           }
         />
-        <Panel style={{ width: '100%', backgroundColor: '#120c20' }}>
+        <Panel style={{ width: '100%', backgroundColor: '#081a2e' }}>
           <Text style={s.h3}>{ticket ? ticket.name : 'Winter Cafe'}</Text>
           {ticket ? (
             <>

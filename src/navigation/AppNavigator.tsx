@@ -59,7 +59,7 @@ function Header({ section = 'Skating' }: { section?: string }) {
             paddingHorizontal: 16,
             paddingVertical: 13,
             borderBottomWidth: 1,
-            borderColor: '#20162e',
+            borderColor: '#203c56',
             gap: 10,
           },
         ]}
@@ -70,10 +70,10 @@ function Header({ section = 'Skating' }: { section?: string }) {
             numberOfLines={2}
             style={{ fontSize: 10, letterSpacing: 1.6, color: colors.accent }}
           >
-            {section === 'Cafe' ? 'WINTER CAFE' : 'ROYAL ICE SKATING PALACE'}
+            {section === 'Cafe' ? 'WINTER CAFE' : 'CRYSTAL ICE PALACE'}
           </Text>
           <Text style={[s.small, { fontSize: 10 }]}>
-            Organized by Joa
+            Crystal Ice Palace · Winter experiences
           </Text>
         </View>
         <IconButton
@@ -152,8 +152,8 @@ function FloatingNavigation({
             paddingVertical: side ? 8 : 0,
             borderRadius: 32,
             borderWidth: 1,
-            borderColor: '#49325f',
-            backgroundColor: '#20152f',
+            borderColor: '#315675',
+            backgroundColor: '#0b2037',
             shadowColor: '#000',
             shadowOpacity: 0.3,
             shadowRadius: 12,
@@ -200,13 +200,13 @@ function FloatingNavigation({
                     alignItems: 'center',
                     justifyContent: 'center',
                     backgroundColor:
-                      name === active ? '#8550dc' : 'transparent',
+                      name === active ? '#17679f' : 'transparent',
                   }}
                 >
                   <Icon
                     name={name}
                     size={25}
-                    color={name === active ? '#ffffff' : '#b9accd'}
+                    color={name === active ? '#ffffff' : '#b5cbe0'}
                   />
                 </View>
               </NativePressable>

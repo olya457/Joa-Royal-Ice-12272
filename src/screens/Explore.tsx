@@ -155,7 +155,7 @@ export function AcademyScreen() {
           })
         }
       />
-      <Panel style={{ borderWidth: 1, borderColor: '#513470' }}>
+      <Panel style={{ borderWidth: 1, borderColor: '#315675' }}>
         <Text style={s.h3}>Your skating progress</Text>
         <View style={s.between}>
           <Text style={s.title}>{percent}%</Text>
@@ -164,7 +164,7 @@ export function AcademyScreen() {
           </Text>
         </View>
         <View
-          style={{ height: 7, backgroundColor: '#382a4c', borderRadius: 8 }}
+          style={{ height: 7, backgroundColor: '#294965', borderRadius: 8 }}
         >
           <View
             style={{
@@ -206,7 +206,7 @@ function LessonRow({ id, onPress }: { id: string; onPress: () => void }) {
   return (
     <Pressable style={[s.card, s.row, { padding: 16 }]} onPress={onPress}>
       <View
-        style={{ padding: 13, backgroundColor: '#30204b', borderRadius: 12 }}
+        style={{ padding: 13, backgroundColor: '#153952', borderRadius: 12 }}
       >
         <Icon name={data.completed.includes(id) ? 'check' : 'Academy'} />
       </View>
